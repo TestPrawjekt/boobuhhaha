@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>MFR Adventure</title>
+
+<style>
+:root {
+  --bg:#0f1724;
+  --accent:#ffd166;
+  --muted:#9aa7b2;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;
+}
+
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html, body {
+  height:100%;
+  margin:0;
+  width:100%;
+  overflow-x:hidden;
+  background:linear-gradient(180deg,var(--bg),#071028);
+  color:#e6eef6;
+}
+
+/* Layout */
+.wrap {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.game {
+  text-align:center;
+  max-width:720px;
+  width:100%;
+  padding:36px;
+  border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+  box-shadow:0 6px 30px rgba(2,6,23,0.6);
+}
+
+.logo { font-weight:700; letter-spacing:6px; font-size:28px; color:var(--muted); }
+h1.title { font-size:44px; margin:18px 0 12px; line-height:1; }
+
+.play-btn {
+  margin-top:18px;
+  padding:14px 28px;
+  border-radius:12px;
+  background:linear-gradient(90deg,var(--accent),#ffb86b);
+  color:#07202a;
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+  font-size:18px;
+  box-shadow:0 8px 30px rgba(255,177,102,0.15);
+  transition:transform .18s ease;
+}
+.play-btn:active { transform:translateY(2px); }
+
+/* Center messages */
+.center-msg {
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  text-align:center;
+  pointer-events:none;
+  z-index:10;
+}
+
+.msg {
+  font-size:40px;
+  font-weight:700;
+  opacity:0;
+  transition:all .6s cubic-bezier(.2,.9,.3,1);
+}
+
+.msg.show {
+  opacity:1;
+  animation:bounce .8s;
+}
+
+@keyframes bounce {
+  0% { transform:translateY(-50%) scale(0.8); }
+  50% { transform:translateY(-60%) scale(1.05); }
+  100%{ transform:translateY(-50%) scale(1); }
+}
+
+/* Responsive */
+@media (max-width:768px) {
+  h1.title { font-size:28px; }
+  .play-btn { font-size:16px; padding:12px 20px; }
+  .msg { font-size:28px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+  <div class="game" id="gameRoot">
+    <div class="logo">MFR</div>
+    <h1 class="title">Adventure</h1>
+    <button class="play-btn" id="playBtn">Play</button>
+  </div>
+</div>
+
+<div class="center-msg">
+  <div id="msg1" class="msg">SIKE</div>
+  <div id="msg2" class="msg" style="margin-top:12px">YOU FELL FOR MY TRAP<br>- Your Nerd 🤓</div>
+</div>
+
+<script>
+const playBtn = document.getElementById('playBtn');
+const msg1 = document.getElementById('msg1');
+const msg2 = document.getElementById('msg2');
+
+playBtn.addEventListener('click', () => {
+  // Hide game root
+  document.getElementById('gameRoot').style.display = 'none';
+  
+  // Show first message
+  msg1.classList.add('show');
+
+  setTimeout(() => {
+    msg1.classList.remove('show');
+    msg2.classList.add('show');
+
+    setTimeout(() => {
+      msg2.classList.remove('show');
+
+      // Redirect to an external site after greetings
+      window.location.href = 'https://testprawjekt.github.io/bdayfjakwheui/'; // <-- Replace with your URL
+    }, 3000); // second message duration
+
+  }, 2000); // first message duration
+});
+</script>
+
+</body>
+</html>
